@@ -15,6 +15,7 @@ class Character {
 
 let character = new Character();
 let floorY = character.size * 10;
+let characterFloorDistance;
 
 function drawFloor(y) {
   fill("#777");
@@ -28,7 +29,7 @@ function setup() {
 }
 
 function updateCharacter() {
-  const characterFloorDistance = dist(
+  characterFloorDistance = dist(
     character.x,
     character.y,
     character.x,
@@ -44,6 +45,12 @@ function updateCharacter() {
     return;
   }
   character.updateGravity();
+}
+
+function keyPressed() {
+  if (keyCode === UP_ARROW && characterFloorDistance === 0) {
+    character.y -= character.size * 4;
+  }
 }
 
 function draw() {
