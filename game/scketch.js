@@ -17,7 +17,7 @@ let character = new Character();
 let floorY = character.size * 10;
 
 function drawFloor(y) {
-  fill("#aaa");
+  fill("#777");
   rect(0, y, width, 10);
 }
 
@@ -34,6 +34,12 @@ function updateCharacter() {
     character.x,
     floorY - character.size
   );
+  if (keyIsDown(RIGHT_ARROW)) {
+    character.x += character.velocity;
+  }
+  if (keyIsDown(LEFT_ARROW)) {
+    character.x -= character.velocity;
+  }
   if (characterFloorDistance <= 0) {
     return;
   }
