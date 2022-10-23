@@ -1,10 +1,48 @@
+class Character {
+  velocity = 10;
+  size = 50;
+  x = 0;
+  y = 0;
+  draw() {
+    noStroke();
+    fill("red");
+    rect(this.x, this.y, this.size);
+  }
+  updateGravity() {
+    this.y += this.velocity;
+  }
+}
+
+let character = new Character();
+let floorY = character.size * 10;
+
+function drawFloor(y) {
+  fill("#aaa");
+  rect(0, y, width, 10);
+}
+
 function setup() {
   createCanvas(1000, 700);
+  character.draw();
+  drawFloor(floorY);
+}
+
+function updateCharacter() {
+  const characterFloorDistance = dist(
+    character.x,
+    character.y,
+    character.x,
+    floorY - character.size
+  );
+  if (characterFloorDistance <= 0) {
+    return;
+  }
+  character.updateGravity();
 }
 
 function draw() {
-  noStroke();
-  fill(0, 0, 255);
+  updateCharacter();
   background(255, 255, 255);
-  ellipse(mouseX, mouseY, 80, 80);
+  drawFloor(floorY);
+  character.draw();
 }
